@@ -1919,20 +1919,6 @@ figure.hero-art{margin:0 auto;}
     var(--t-pk) 124px 128px,var(--t-k) 128px 130px,var(--t-pk) 130px 134px);
 }
 
-/* --- 信頼帯：上端に布の耳（セルビッジ） --- */
-.trust-band{position:relative;background:var(--paper);border-bottom:1px solid var(--line);}
-.trust-band::before{content:"";display:block;height:6px;background:var(--selvedge);}
-.trust{list-style:none;margin:0;padding:clamp(1.2rem,3vw,1.7rem) 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));}
-.trust li{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:.2rem .5rem;padding:.2rem .8rem;border-left:1px solid var(--line-2);text-align:center;}
-.trust li:first-child{border-left:0;}
-.trust b{font-family:var(--serif);font-weight:400;font-size:clamp(1.7rem,3.6vw,2.3rem);line-height:1;color:var(--ink);}
-.trust b small{margin-left:.12rem;font-family:var(--ja);font-size:.72rem;font-weight:700;color:var(--ink-2);}
-.trust span{font-size:.8rem;color:var(--ink-3);}
-@media (max-width:48rem){
-  .trust{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:1rem;}
-  .trust li:nth-child(3){border-left:0;}
-}
-
 /* --- 悩み：課題の分類ラベル --- */
 .problem .no{display:inline-block;margin-bottom:.9rem;}
 .prob-tag{
@@ -1942,41 +1928,6 @@ figure.hero-art{margin:0 auto;}
 }
 .problem:nth-child(even) .prob-tag{color:var(--aqua-ink);background:var(--aqua-pale);}
 
-/* --- 解決までの道筋：4つの結び目を1本の糸でつなぐ --- */
-.path{list-style:none;margin:0;padding:0;position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(1.2rem,2.5vw,2.2rem);}
-.path::before{
-  content:"";position:absolute;left:.55rem;right:0;top:.5rem;height:2px;
-  background:linear-gradient(90deg,var(--t-r),var(--t-lv),var(--t-db),var(--t-lb));transform-origin:0 50%;
-}
-.path li{position:relative;padding-top:2.2rem;}
-.path-dot{position:absolute;left:0;top:0;width:1.15rem;height:1.15rem;box-sizing:border-box;border-radius:50%;background:var(--canvas);border:3px solid var(--t-r);}
-.path li:nth-child(2) .path-dot{border-color:var(--t-lv);}
-.path li:nth-child(3) .path-dot{border-color:var(--t-db);}
-.path li:nth-child(4) .path-dot{border-color:var(--t-lb);}
-.path h3{margin:0 0 .7rem;font-size:clamp(1.2rem,2.4vw,1.4rem);font-weight:900;letter-spacing:.08em;line-height:1.4;}
-.path h3 span{display:block;margin-top:.35rem;font-family:var(--mono);font-size:.6rem;font-weight:400;letter-spacing:.22em;color:var(--ink-4);}
-.path p{margin:0;font-size:.9rem;line-height:1.9;color:var(--ink-2);}
-.path .path-tier{
-  display:inline-block;margin-top:1rem;padding:.18rem .7rem;border:1px solid var(--rose);border-radius:100px;
-  font-size:.7rem;font-weight:700;letter-spacing:.08em;color:var(--rose-ink);
-}
-.path .path-tier.is-grow{border-color:var(--aqua);color:var(--aqua-ink);}
-@media (max-width:48rem){
-  .path{grid-template-columns:1fr;gap:1.8rem;padding-left:2.1rem;}
-  .path::before{left:.5rem;right:auto;top:.3rem;bottom:.3rem;width:2px;height:auto;
-    background:linear-gradient(180deg,var(--t-r),var(--t-lv),var(--t-db),var(--t-lb));transform-origin:50% 0;}
-  .path li{padding-top:0;}
-  .path-dot{left:-2.1rem;top:.3rem;}
-}
-@media (prefers-reduced-motion:no-preference){
-  .js .path::before{transform:scaleX(0);transition:transform 1.4s cubic-bezier(.2,.7,.3,1) .25s;}
-  .js .path-dot{transform:scale(0);transition:transform .5s cubic-bezier(.3,1.5,.5,1);}
-  .js .path li:nth-child(2) .path-dot{transition-delay:.45s;}
-  .js .path li:nth-child(3) .path-dot{transition-delay:.8s;}
-  .js .path li:nth-child(4) .path-dot{transition-delay:1.15s;}
-  .js .path.in::before,.js .path.in .path-dot{transform:none;}
-  @media (max-width:48rem){.js .path::before{transform:scaleY(0);}}
-}
 .sec-more .more-note{display:block;margin-top:.8rem;font-size:.78rem;color:var(--ink-3);}
 .sec-more.two{display:flex;flex-wrap:wrap;justify-content:center;gap:.8rem;}
 
@@ -2007,7 +1958,7 @@ figure.hero-art{margin:0 auto;}
 }
 .tier-en{margin:0;font-family:var(--mono);font-size:.62rem;letter-spacing:.24em;color:var(--rose-ink);}
 .tier-growth .tier-en{color:var(--aqua-ink);}
-.tier h3{margin:.45rem 0 .35rem;font-size:clamp(1.8rem,4vw,2.4rem);font-weight:900;letter-spacing:.1em;line-height:1.2;}
+.tier h3{margin:.45rem 0 .35rem;font-size:clamp(1.5rem,3vw,1.85rem);word-break:keep-all;font-weight:900;letter-spacing:.1em;line-height:1.2;}
 .tier-kind{margin:0;font-size:.8rem;font-weight:700;color:var(--ink-3);}
 .tier-lead{margin:1.1rem 0 0;font-size:.9rem;line-height:1.9;color:var(--ink-2);}
 .tier-items{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line-2);border:1px solid var(--line-2);align-self:start;}
@@ -2019,19 +1970,6 @@ figure.hero-art{margin:0 auto;}
 .tier-list li{position:relative;padding:.8rem 0 .8rem 1.2rem;font-size:.88rem;border-bottom:1px solid var(--line-2);}
 .tier-list li::before{content:"";position:absolute;left:0;top:1.35rem;width:.4rem;height:.4rem;border-radius:50%;background:var(--aqua);}
 .tier-tools{grid-column:1 / -1;margin:0;padding-top:1rem;border-top:1px solid var(--line-2);font-family:var(--mono);font-size:.64rem;letter-spacing:.04em;line-height:1.9;color:var(--ink-4);}
-.tier-partner{
-  display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1rem;margin:clamp(1.2rem,2.5vw,1.6rem) 0 0;
-  padding:1rem 1.3rem;border:1px dashed var(--line);font-size:.86rem;color:var(--ink-3);
-}
-.tier-partner::before{
-  content:"";flex:none;width:1.7rem;height:1.7rem;border-radius:2px;
-  background:
-    repeating-linear-gradient(90deg,rgba(228,104,155,.75) 0 3px,rgba(43,137,176,.6) 3px 5px,transparent 5px 8px),
-    repeating-linear-gradient(0deg,rgba(228,104,155,.75) 0 3px,rgba(43,137,176,.6) 3px 5px,transparent 5px 8px),var(--t-p);
-}
-.tier-partner .tier-en{color:var(--ink-4);}
-.tier-partner b{font-size:.95rem;letter-spacing:.08em;color:var(--ink);}
-.tier-partner-t{flex:1 1 18rem;}
 @media (max-width:56rem){.tier{grid-template-columns:1fr;}}
 @media (max-width:40rem){.tier-items,.tier-list{grid-template-columns:1fr;}}
 
@@ -2086,6 +2024,53 @@ figure.hero-art{margin:0 auto;}
 #about .profile-more{margin:clamp(1.8rem,3.5vw,2.4rem) 0 0;}
 
 .price-list dd small{display:block;margin-top:.3rem;font-family:var(--ja);font-size:.68rem;line-height:1.4;color:var(--ink-4);text-align:right;}
-.trust span{word-break:auto-phrase;text-wrap:balance;}
-@media (max-width:48rem){.trust li{flex-direction:column;align-items:center;gap:.35rem;}}
 .tier-list + .tier-tools{border-top:0;padding-top:.6rem;}
+
+/* ===== 2026-12-04 改訂 ===== */
+.vh{position:absolute !important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;}
+.problem p{font-size:1.02rem;}
+.problem p span{margin-top:.6rem;}
+/* 自作プロダクト：3つを一列に */
+.own{margin-top:clamp(1.6rem,3vw,2.2rem);padding:clamp(1.2rem,3vw,1.6rem);background:var(--paper);border:1px solid var(--line);}
+.own-h{margin:0 0 1rem;font-family:var(--mono);font-size:.62rem;letter-spacing:.22em;color:var(--aqua-ink);}
+.own-h small{margin-left:.8rem;font-family:var(--ja);font-size:.78rem;font-weight:700;letter-spacing:.04em;color:var(--ink);}
+.own-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line-2);border:1px solid var(--line-2);}
+.own-list li{background:var(--paper);}
+.own-list a{position:relative;display:block;height:100%;box-sizing:border-box;padding:1rem 2.6rem 1rem 1.1rem;color:inherit;text-decoration:none;transition:background .25s;}
+.own-list a:hover{background:var(--canvas-2);}
+.own-list b{display:block;font-size:.98rem;font-weight:900;letter-spacing:.03em;}
+.own-list span:not(.vh){display:block;margin-top:.3rem;font-size:.8rem;line-height:1.7;color:var(--ink-3);}
+.own-list .ic-arrow{position:absolute;right:1rem;top:1.15rem;width:.9rem;height:.9rem;color:var(--aqua-ink);transition:transform .25s;}
+.own-list a:hover .ic-arrow{transform:translateX(3px);}
+.own-note{margin:.9rem 0 0;font-size:.76rem;color:var(--ink-3);}
+@media (max-width:56rem){.own-list{grid-template-columns:1fr;}}
+/* ご依頼のかたち：事業の伴走をはっきり（濃い地＋布） */
+.tier-partner{background:var(--ink);border-color:var(--ink);color:var(--paper);}
+.tier-partner .tier-weave{
+  background:
+    repeating-linear-gradient(90deg,rgba(228,104,155,.85) 0 3px,rgba(160,143,198,.7) 3px 5px,transparent 5px 8px),
+    repeating-linear-gradient(0deg,rgba(228,104,155,.85) 0 3px,rgba(128,203,225,.7) 3px 5px,transparent 5px 8px),var(--t-p);
+}
+.tier-partner .tier-en{color:var(--t-pk);}
+.tier-partner h3{color:var(--paper);}
+.tier-partner .tier-kind{color:rgba(252,251,249,.6);}
+.tier-partner .tier-lead{color:rgba(252,251,249,.78);}
+.tier-partner .tier-list{border-top-color:rgba(252,251,249,.16);}
+.tier-partner .tier-list li{border-bottom-color:rgba(252,251,249,.16);color:var(--paper);}
+.tier-partner .tier-list li::before{background:var(--t-pk);}
+.tier-partner .tier-tools{font-family:var(--ja);font-size:.76rem;letter-spacing:0;color:rgba(252,251,249,.6);}
+.tier-btn{margin-top:1.4rem;}
+/* 料金：事業の伴走の帯 */
+.plan-partner{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.6rem 1.6rem;margin:clamp(1.2rem,2.5vw,1.6rem) 0 0;padding:1.1rem 1.4rem;background:var(--ink);color:var(--paper);text-decoration:none;transition:transform .25s;}
+.plan-partner:hover{transform:translateY(-2px);}
+.pp-l{display:flex;flex-direction:column;gap:.25rem;}
+.pp-l .tier-en{color:var(--t-pk);}
+.pp-l b{font-size:1.05rem;letter-spacing:.06em;}
+.pp-t{font-size:.84rem;color:rgba(252,251,249,.72);}
+.pp-p{display:flex;align-items:center;gap:.5rem;font-size:.86rem;font-weight:700;white-space:nowrap;}
+@media (max-width:44rem){.plan-partner{grid-template-columns:1fr;}}
+/* 私について */
+.profile-born{display:block;margin-top:.25rem;font-size:.84rem;font-weight:400;color:rgba(252,251,249,.6);}
+.tier-partner .tier-btn{background:var(--rose-ink);color:#fff;border-color:var(--rose-ink);}
+.tier-partner .tier-btn:hover{background:var(--rose);}
+#about .profile-lead + .profile-lead{margin-top:.9rem;}
