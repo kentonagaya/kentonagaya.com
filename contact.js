@@ -5,7 +5,7 @@
  *
  * Cloudflare の管理画面で設定する値（GitHub には書かない）
  *   CONTACT_TO            届け先のメールアドレス（シークレット）
- *   CONTACT_FROM          送信元アドレス（例: form@kentonagaya.com）
+ *   CONTACT_FROM          送信元アドレス（このドメインのアドレス。未設定のときは form@（サイトのドメイン））
  *   FORM_SECRET           フォームの改ざん防止用の合言葉（シークレット。長いランダムな文字列）
  *   TURNSTILE_SITE_KEY    Turnstile のサイトキー
  *   TURNSTILE_SECRET      Turnstile のシークレットキー（シークレット）
@@ -16,35 +16,23 @@ import { EmailMessage } from "cloudflare:email";
 const TOPICS = {
   web: { ja: "Webサイト制作", en: "Website" },
   rebuild: { ja: "止まったサイトの立て直し・修正", en: "Fixing or rebuilding a site" },
-  marketing: { ja: "アクセス解析・改善", en: "Analytics & improvement" },
-  design: { ja: "ロゴ・印刷物", en: "Logo & print" },
+  design: { ja: "ロゴ・名刺などのデザイン", en: "Logo & print design" },
+  system: { ja: "業務ツール・システム", en: "Tools & systems" },
+  growth: { ja: "公開後の運用・改善", en: "Running & improving a site" },
   bilingual: { ja: "日本語・英語をまたぐ制作", en: "Japanese / English project" },
+  partner: { ja: "事業全体の相談", en: "Wider business support" },
   undecided: { ja: "まだ決まっていない", en: "Not sure yet" },
 };
-const BUDGETS = {
-  "u10": { ja: "〜10万円", en: "Under ¥100,000" },
-  "10-30": { ja: "10〜30万円", en: "¥100,000–300,000" },
-  "30-50": { ja: "30〜50万円", en: "¥300,000–500,000" },
-  "50+": { ja: "50万円以上", en: "Over ¥500,000" },
-  "undecided": { ja: "まだ決まっていない", en: "Not decided" },
-};
-const TIMINGS = {
-  "1m": { ja: "1ヶ月以内", en: "Within a month" },
-  "3m": { ja: "2〜3ヶ月以内", en: "Within 2–3 months" },
-  "6m": { ja: "半年以内", en: "Within 6 months" },
-  "undecided": { ja: "時期は未定", en: "Not decided" },
-};
-
 const MSG = {
   ja: {
-    invalid: "入力内容をご確認ください。お名前・メールアドレス・ご相談内容・プライバシーポリシーへの同意が必要です。",
+    invalid: "入力内容をご確認ください。お名前・メールアドレス・プライバシーポリシーへの同意が必要です。",
     email: "メールアドレスの形式をご確認ください。",
     expired: "送信を確認できませんでした。お手数ですが、もう一度「送信する」を押してください。",
     robot: "スパム対策の確認ができませんでした。もう一度お試しください。",
     send: "送信に失敗しました。時間をおいてもう一度お試しいただくか、Instagramのメッセージからご連絡ください。",
   },
   en: {
-    invalid: "Please check the form. Your name, email, message and agreement to the privacy policy are required.",
+    invalid: "Please check the form. Your name, email and agreement to the privacy policy are required.",
     email: "Please check your email address.",
     expired: "We couldn’t confirm your submission. Please press “Send” again.",
     robot: "We couldn't complete the spam check. Please try again.",
@@ -133,7 +121,9 @@ export async function renderContactPage(request, env, opts = {}) {
   const url = new URL(request.url);
   const lang = opts.lang || langOf(url.pathname);
   const pagePath = lang === "en" ? "/en-contact" : "/contact";
-  const asset = await env.ASSETS.fetch(new Request(url.origin + pagePath, { headers: request.headers }));
+  // 入力をやり直すときは、ここに書いたページ（/contact）に戻す。トップページに置いたフォームも同じ処理で動く
+  const target = opts.page || pagePath;
+  const asset = await env.ASSETS.fetch(new Request(url.origin + target, { headers: request.headers }));
   if (!asset.ok) return asset;
 
   const siteKey = env.TURNSTILE_SITE_KEY || "";
@@ -166,12 +156,6 @@ export async function renderContactPage(request, env, opts = {}) {
         },
       })
       .on("#form textarea", { element(e) { const n = e.getAttribute("name"); if (v[n]) e.setInnerContent(v[n]); } })
-      .on("#form select option", {
-        element(e) {
-          const val = e.getAttribute("value");
-          if (val && (v.budget === val || v.timing === val)) e.setAttribute("selected", "");
-        },
-      });
   }
 
   const res = rw.transform(asset);
@@ -211,13 +195,11 @@ export async function handleContactPost(request, env) {
     email: oneLine(form.get("email"), 254),
     message: clean(form.get("message"), 4000),
     topics: form.getAll("topics").map(String).filter((t) => TOPICS[t]),
-    budget: BUDGETS[form.get("budget")] ? String(form.get("budget")) : "",
-    timing: TIMINGS[form.get("timing")] ? String(form.get("timing")) : "",
   };
   const fail = (error, status = 400) => renderContactPage(request, env, { lang, error, values, status });
 
   if (env.FORM_SECRET && !(await checkToken(env, form.get("token")))) return fail("expired");
-  if (!values.name || !values.email || !values.message || form.get("privacy") !== "agree") return fail("invalid");
+  if (!values.name || !values.email || form.get("privacy") !== "agree") return fail("invalid");
   if (!/^[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}$/.test(values.email)) return fail("email");
 
   if (env.TURNSTILE_SECRET) {
@@ -239,7 +221,6 @@ export async function handleContactPost(request, env) {
     return fail("send", 500);
   }
 
-  const pick = (table, key) => (key ? table[key].ja : "（未選択）");
   const now = new Date(Date.now() + 9 * 3600 * 1000).toISOString().replace("T", " ").slice(0, 16);
   const text = [
     "kentonagaya.com のフォームからお問い合わせがありました。",
@@ -248,12 +229,10 @@ export async function handleContactPost(request, env) {
     "■ 会社名・屋号：" + (values.company || "（未記入）"),
     "■ メールアドレス：" + values.email,
     "■ 相談したいこと：" + (values.topics.length ? values.topics.map((t) => TOPICS[t].ja).join("、") : "（未選択）"),
-    "■ ご予算の目安：" + pick(BUDGETS, values.budget),
-    "■ ご希望の時期：" + pick(TIMINGS, values.timing),
     "■ 言語：" + (lang === "en" ? "英語ページから" : "日本語ページから"),
     "",
     "■ ご相談内容",
-    values.message,
+    values.message || "（未記入）",
     "",
     "---",
     "受信日時：" + now + "（日本時間）",
@@ -263,7 +242,7 @@ export async function handleContactPost(request, env) {
   try {
     await sendMail(env, {
       to: String(env.CONTACT_TO).trim(),
-      from: String(env.CONTACT_FROM || "form@kentonagaya.com").trim(),
+      from: String(env.CONTACT_FROM || "form@" + new URL(request.url).hostname).trim(),
       replyTo: values.email,
       subject: "【お問い合わせ】" + values.name + " 様（kentonagaya.com）",
       text,

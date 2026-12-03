@@ -1902,3 +1902,190 @@ figure.hero-art{margin:0 auto;}
 .cta .cta-card .chk{background:var(--canvas);}
 .cta .cta-card .chk.agree{background:none;}
 @media (max-width:40rem){.cta .cta-card{padding:1.1rem;border-radius:12px;}}
+
+
+/* ======================================================================
+   2026-12 サービス再編・LP動線（信頼帯／悩み／道筋／依頼のかたち／料金／経歴）
+   装飾は FV のタータンと同じ糸の色を使う
+   ====================================================================== */
+:root{
+  --t-r:#E4689B;--t-lv:#A08FC6;--t-db:#2B89B0;--t-w:#F1ECE2;--t-lb:#80CBE1;--t-pk:#ECB4C8;--t-p:#2A1430;--t-k:#22102A;
+  /* FV の柄の並び（P R K R P LV K LV P DB K DB P LB P PK K PK）を細い帯にしたもの */
+  --selvedge:repeating-linear-gradient(90deg,
+    var(--t-p) 0 16px,var(--t-r) 16px 30px,var(--t-k) 30px 32px,var(--t-r) 32px 46px,
+    var(--t-p) 46px 54px,var(--t-lv) 54px 60px,var(--t-k) 60px 62px,var(--t-lv) 62px 68px,
+    var(--t-p) 68px 76px,var(--t-db) 76px 86px,var(--t-k) 86px 88px,var(--t-db) 88px 98px,
+    var(--t-p) 98px 106px,var(--t-lb) 106px 116px,var(--t-p) 116px 124px,
+    var(--t-pk) 124px 128px,var(--t-k) 128px 130px,var(--t-pk) 130px 134px);
+}
+
+/* --- 信頼帯：上端に布の耳（セルビッジ） --- */
+.trust-band{position:relative;background:var(--paper);border-bottom:1px solid var(--line);}
+.trust-band::before{content:"";display:block;height:6px;background:var(--selvedge);}
+.trust{list-style:none;margin:0;padding:clamp(1.2rem,3vw,1.7rem) 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));}
+.trust li{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:.2rem .5rem;padding:.2rem .8rem;border-left:1px solid var(--line-2);text-align:center;}
+.trust li:first-child{border-left:0;}
+.trust b{font-family:var(--serif);font-weight:400;font-size:clamp(1.7rem,3.6vw,2.3rem);line-height:1;color:var(--ink);}
+.trust b small{margin-left:.12rem;font-family:var(--ja);font-size:.72rem;font-weight:700;color:var(--ink-2);}
+.trust span{font-size:.8rem;color:var(--ink-3);}
+@media (max-width:48rem){
+  .trust{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:1rem;}
+  .trust li:nth-child(3){border-left:0;}
+}
+
+/* --- 悩み：課題の分類ラベル --- */
+.problem .no{display:inline-block;margin-bottom:.9rem;}
+.prob-tag{
+  display:inline-block;margin:0 0 .9rem .7rem;vertical-align:.3rem;
+  font-size:.68rem;font-weight:700;letter-spacing:.08em;line-height:1.4;
+  color:var(--rose-ink);background:var(--rose-pale);padding:.25rem .65rem;border-radius:100px;
+}
+.problem:nth-child(even) .prob-tag{color:var(--aqua-ink);background:var(--aqua-pale);}
+
+/* --- 解決までの道筋：4つの結び目を1本の糸でつなぐ --- */
+.path{list-style:none;margin:0;padding:0;position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(1.2rem,2.5vw,2.2rem);}
+.path::before{
+  content:"";position:absolute;left:.55rem;right:0;top:.5rem;height:2px;
+  background:linear-gradient(90deg,var(--t-r),var(--t-lv),var(--t-db),var(--t-lb));transform-origin:0 50%;
+}
+.path li{position:relative;padding-top:2.2rem;}
+.path-dot{position:absolute;left:0;top:0;width:1.15rem;height:1.15rem;box-sizing:border-box;border-radius:50%;background:var(--canvas);border:3px solid var(--t-r);}
+.path li:nth-child(2) .path-dot{border-color:var(--t-lv);}
+.path li:nth-child(3) .path-dot{border-color:var(--t-db);}
+.path li:nth-child(4) .path-dot{border-color:var(--t-lb);}
+.path h3{margin:0 0 .7rem;font-size:clamp(1.2rem,2.4vw,1.4rem);font-weight:900;letter-spacing:.08em;line-height:1.4;}
+.path h3 span{display:block;margin-top:.35rem;font-family:var(--mono);font-size:.6rem;font-weight:400;letter-spacing:.22em;color:var(--ink-4);}
+.path p{margin:0;font-size:.9rem;line-height:1.9;color:var(--ink-2);}
+.path .path-tier{
+  display:inline-block;margin-top:1rem;padding:.18rem .7rem;border:1px solid var(--rose);border-radius:100px;
+  font-size:.7rem;font-weight:700;letter-spacing:.08em;color:var(--rose-ink);
+}
+.path .path-tier.is-grow{border-color:var(--aqua);color:var(--aqua-ink);}
+@media (max-width:48rem){
+  .path{grid-template-columns:1fr;gap:1.8rem;padding-left:2.1rem;}
+  .path::before{left:.5rem;right:auto;top:.3rem;bottom:.3rem;width:2px;height:auto;
+    background:linear-gradient(180deg,var(--t-r),var(--t-lv),var(--t-db),var(--t-lb));transform-origin:50% 0;}
+  .path li{padding-top:0;}
+  .path-dot{left:-2.1rem;top:.3rem;}
+}
+@media (prefers-reduced-motion:no-preference){
+  .js .path::before{transform:scaleX(0);transition:transform 1.4s cubic-bezier(.2,.7,.3,1) .25s;}
+  .js .path-dot{transform:scale(0);transition:transform .5s cubic-bezier(.3,1.5,.5,1);}
+  .js .path li:nth-child(2) .path-dot{transition-delay:.45s;}
+  .js .path li:nth-child(3) .path-dot{transition-delay:.8s;}
+  .js .path li:nth-child(4) .path-dot{transition-delay:1.15s;}
+  .js .path.in::before,.js .path.in .path-dot{transform:none;}
+  @media (max-width:48rem){.js .path::before{transform:scaleY(0);}}
+}
+.sec-more .more-note{display:block;margin-top:.8rem;font-size:.78rem;color:var(--ink-3);}
+.sec-more.two{display:flex;flex-wrap:wrap;justify-content:center;gap:.8rem;}
+
+/* --- 実績：立て直しの印と、お客様の声 --- */
+.work-flag{
+  position:absolute;right:.7rem;top:.7rem;z-index:2;
+  font-size:.68rem;font-weight:700;letter-spacing:.08em;line-height:1.4;
+  color:var(--paper);background:var(--ink);padding:.3rem .75rem;border-radius:100px;
+}
+.work-voice{margin:1rem 0 0;padding:.85rem 1rem .85rem 1.1rem;background:var(--paper);border-left:2px solid var(--rose);}
+.work-card:nth-child(2) .work-voice{border-left-color:var(--aqua);}
+.work-voice p{margin:0;font-size:.84rem;font-weight:700;line-height:1.8;color:var(--ink);}
+.work-voice footer{margin-top:.35rem;font-size:.68rem;letter-spacing:.06em;color:var(--ink-3);}
+
+/* --- ご依頼のかたち：糸（つくる）→ 織り（育てる）→ 布（ともに進める） --- */
+.tier{
+  position:relative;display:grid;grid-template-columns:minmax(0,18rem) minmax(0,1fr);gap:clamp(1.4rem,4vw,3.2rem);
+  padding:clamp(1.6rem,4vw,2.8rem);background:var(--paper);border:1px solid var(--line);
+}
+.tier + .tier{margin-top:clamp(1.2rem,2.5vw,1.6rem);}
+.tier-entry{border-color:var(--ink);}
+.tier-weave{display:block;width:4.6rem;height:1.5rem;margin-bottom:1.1rem;border-radius:2px;}
+.tier-entry .tier-weave{background:repeating-linear-gradient(90deg,var(--t-r) 0 3px,transparent 3px 9px);}
+.tier-growth .tier-weave{
+  background:
+    repeating-linear-gradient(90deg,rgba(43,137,176,.85) 0 3px,transparent 3px 9px),
+    repeating-linear-gradient(0deg,rgba(128,203,225,.95) 0 3px,transparent 3px 9px);
+}
+.tier-en{margin:0;font-family:var(--mono);font-size:.62rem;letter-spacing:.24em;color:var(--rose-ink);}
+.tier-growth .tier-en{color:var(--aqua-ink);}
+.tier h3{margin:.45rem 0 .35rem;font-size:clamp(1.8rem,4vw,2.4rem);font-weight:900;letter-spacing:.1em;line-height:1.2;}
+.tier-kind{margin:0;font-size:.8rem;font-weight:700;color:var(--ink-3);}
+.tier-lead{margin:1.1rem 0 0;font-size:.9rem;line-height:1.9;color:var(--ink-2);}
+.tier-items{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line-2);border:1px solid var(--line-2);align-self:start;}
+.tier-items li{background:var(--paper);padding:1.2rem 1.3rem;}
+.tier-items h4{margin:0 0 .5rem;font-size:.98rem;font-weight:900;letter-spacing:.04em;line-height:1.5;}
+.tier-items h4 span{display:block;margin-top:.3rem;font-family:var(--mono);font-size:.56rem;font-weight:400;letter-spacing:.18em;color:var(--ink-4);}
+.tier-items p{margin:0;font-size:.85rem;line-height:1.85;color:var(--ink-2);}
+.tier-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:1.6rem;align-content:start;border-top:1px solid var(--line-2);}
+.tier-list li{position:relative;padding:.8rem 0 .8rem 1.2rem;font-size:.88rem;border-bottom:1px solid var(--line-2);}
+.tier-list li::before{content:"";position:absolute;left:0;top:1.35rem;width:.4rem;height:.4rem;border-radius:50%;background:var(--aqua);}
+.tier-tools{grid-column:1 / -1;margin:0;padding-top:1rem;border-top:1px solid var(--line-2);font-family:var(--mono);font-size:.64rem;letter-spacing:.04em;line-height:1.9;color:var(--ink-4);}
+.tier-partner{
+  display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1rem;margin:clamp(1.2rem,2.5vw,1.6rem) 0 0;
+  padding:1rem 1.3rem;border:1px dashed var(--line);font-size:.86rem;color:var(--ink-3);
+}
+.tier-partner::before{
+  content:"";flex:none;width:1.7rem;height:1.7rem;border-radius:2px;
+  background:
+    repeating-linear-gradient(90deg,rgba(228,104,155,.75) 0 3px,rgba(43,137,176,.6) 3px 5px,transparent 5px 8px),
+    repeating-linear-gradient(0deg,rgba(228,104,155,.75) 0 3px,rgba(43,137,176,.6) 3px 5px,transparent 5px 8px),var(--t-p);
+}
+.tier-partner .tier-en{color:var(--ink-4);}
+.tier-partner b{font-size:.95rem;letter-spacing:.08em;color:var(--ink);}
+.tier-partner-t{flex:1 1 18rem;}
+@media (max-width:56rem){.tier{grid-template-columns:1fr;}}
+@media (max-width:40rem){.tier-items,.tier-list{grid-template-columns:1fr;}}
+
+/* --- 料金 --- */
+.price-sub{display:flex;align-items:baseline;flex-wrap:wrap;gap:.3rem .8rem;margin:0 0 1.2rem;font-size:.98rem;font-weight:900;letter-spacing:.06em;}
+.price-sub small{font-family:var(--mono);font-size:.6rem;font-weight:400;letter-spacing:.2em;color:var(--ink-4);}
+.plan-rule + .price-sub,.plans + .price-sub{margin-top:clamp(2.6rem,5vw,3.6rem);}
+.plans-3{grid-template-columns:repeat(3,minmax(0,1fr));}
+@media (max-width:64rem){.plans-3{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media (max-width:44rem){.plans-3{grid-template-columns:1fr;}}
+.plan .price .range{font-size:.6em;letter-spacing:0;}
+.plan .price .tax{display:block;margin-top:.35rem;font-family:var(--ja);font-size:.68rem;font-weight:400;letter-spacing:.03em;color:var(--ink-4);}
+.plan .price.is-ja small{font-size:.72rem;font-weight:500;}
+.plan-pill{margin:.9rem 0 0;padding:.45rem .8rem;border-radius:6px;font-size:.74rem;font-weight:700;line-height:1.6;color:var(--rose-ink);background:var(--rose-pale);}
+.plan-grow li::before{background:var(--aqua);}
+.plan-grow{border-color:var(--aqua);}
+.plan-rule{margin:1.2rem 0 0;font-size:.8rem;text-align:center;color:var(--ink-3);}
+.opts{margin:clamp(1.8rem,3.5vw,2.4rem) 0 0;background:var(--paper);border:1px solid var(--line);}
+.opts summary{display:flex;align-items:center;gap:.8rem;padding:1.05rem 1.3rem;font-size:.92rem;font-weight:700;cursor:pointer;list-style:none;}
+.opts summary::-webkit-details-marker{display:none;}
+.opts summary small{font-family:var(--mono);font-size:.58rem;font-weight:400;letter-spacing:.2em;color:var(--ink-4);}
+.opts summary::after{content:"";margin-left:auto;width:.5rem;height:.5rem;border-right:1.5px solid var(--ink-3);border-bottom:1.5px solid var(--ink-3);transform:translateY(-25%) rotate(45deg);transition:transform .3s;}
+.opts[open] summary::after{transform:translateY(25%) rotate(-135deg);}
+.opts summary:hover{color:var(--rose-ink);}
+.opt-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:2.2rem;margin:0;padding:0 1.3rem;border-top:1px solid var(--line-2);}
+.opt-list div{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.75rem 0;border-bottom:1px solid var(--line-2);font-size:.84rem;}
+.opt-list dt{color:var(--ink-2);}
+.opt-list dd{margin:0;font-weight:700;text-align:right;white-space:nowrap;}
+.opt-list dd small{display:block;font-size:.68rem;font-weight:400;color:var(--ink-4);}
+.opt-note{margin:0;padding:1rem 1.3rem 1.2rem;font-size:.78rem;color:var(--ink-3);}
+@media (max-width:44rem){.opt-list{grid-template-columns:1fr;}.opt-list dd{white-space:normal;}}
+.pay{margin:clamp(1.2rem,2.5vw,1.6rem) 0 0;padding:1.1rem 1.3rem;border-left:3px solid var(--rose);background:var(--canvas-2);}
+.pay-h{margin:0 0 .4rem;font-size:.92rem;font-weight:900;letter-spacing:.06em;}
+.pay-h small{margin-left:.7rem;font-family:var(--mono);font-size:.58rem;font-weight:400;letter-spacing:.2em;color:var(--ink-4);}
+.pay p{margin:0;font-size:.86rem;line-height:1.9;color:var(--ink-2);}
+.pay b{color:var(--ink);}
+
+/* --- 流れ：英語は小さなラベル --- */
+.flow h3 span{display:inline-block;margin-left:.7rem;vertical-align:.15rem;font-family:var(--mono);font-size:.58rem;font-weight:400;letter-spacing:.2em;color:var(--ink-4);}
+
+/* --- 長屋 健斗について：経歴と事業者情報 --- */
+.career{list-style:none;margin:1.6rem 0 0;padding:0;border-top:1px solid rgba(252,251,249,.14);}
+.career li{display:grid;grid-template-columns:3.4rem minmax(0,1fr);gap:1rem;padding:.85rem 0;border-bottom:1px solid rgba(252,251,249,.14);}
+.career .yr{font-family:var(--serif);font-size:1.15rem;line-height:1.5;color:var(--t-lb);}
+.career li:nth-child(odd) .yr{color:var(--t-pk);}
+.sec-ink .career p{margin:0;font-size:.84rem;line-height:1.85;color:rgba(252,251,249,.68);}
+.sec-ink .career p b{display:block;margin-bottom:.15rem;font-size:.92rem;color:var(--paper);}
+.sec-ink .profile .fine-note{background:rgba(252,251,249,.05);border-left-color:var(--t-lb);color:rgba(252,251,249,.7);font-size:.82rem;}
+.biz{margin:clamp(2.2rem,4.5vw,3rem) 0 0;}
+.biz-h{margin:0 0 .3rem;font-size:.95rem;font-weight:900;letter-spacing:.06em;color:var(--paper);}
+.biz-h small{margin-left:.7rem;font-family:var(--mono);font-size:.58rem;font-weight:400;letter-spacing:.2em;color:rgba(252,251,249,.5);}
+#about .profile-more{margin:clamp(1.8rem,3.5vw,2.4rem) 0 0;}
+
+.price-list dd small{display:block;margin-top:.3rem;font-family:var(--ja);font-size:.68rem;line-height:1.4;color:var(--ink-4);text-align:right;}
+.trust span{word-break:auto-phrase;text-wrap:balance;}
+@media (max-width:48rem){.trust li{flex-direction:column;align-items:center;gap:.35rem;}}
+.tier-list + .tier-tools{border-top:0;padding-top:.6rem;}
